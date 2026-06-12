@@ -42,7 +42,7 @@ public class ViagemAdapter extends RecyclerView.Adapter<ViagemAdapter.ViewHolder
     public void onBindViewHolder(ViewHolder holder, int pos) {
         Viagem viagem = viagens.get(pos);
         holder.txt1.setText(viagem.getNome());
-        holder.txt2.setText("|Data: " + viagem.getData() + "|Categoria: " + viagem.getCategoria() + "|Temperatura: " + viagem.getTemperatura() + "|Localização: " + viagem.getLatitude() + "+" + viagem.getLongitude());
+        holder.txt2.setText("|Data: " + viagem.getData() + "|Categoria: " + viagem.getCategoria() + "|Temperatura: " + viagem.getTemperatura() + "|Condição: " + viagem.getCondicaoTempo() + "|Vento: " + viagem.getVento() + "|Localização: " + viagem.getEndereco());
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {

@@ -22,17 +22,17 @@
         android:id="@+id/txtLatitude"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="85dp"
+        android:layout_marginTop="16dp"
         android:text="Latitude"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/edtVisita"
-        app:layout_constraintTop_toBottomOf="@+id/txtGpsViagem" />
+        app:layout_constraintTop_toBottomOf="@+id/txtEndereco" />
 
     <TextView
         android:id="@+id/txtLongitude"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
         android:text="Longitude"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/edtDescricao"
@@ -102,6 +102,16 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/edtData"
         app:layout_constraintTop_toBottomOf="@+id/txtCondicao" />
+
+    <TextView
+        android:id="@+id/txtEndereco"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:text="Endereço"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/edtData"
+        app:layout_constraintTop_toBottomOf="@+id/txtGpsViagem" />
 
     <Spinner
         android:id="@+id/spCategoria"

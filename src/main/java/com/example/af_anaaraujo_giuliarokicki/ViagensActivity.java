@@ -37,7 +37,7 @@ public class ViagensActivity extends AppCompatActivity {
     private FirebaseFirestore db;
 
     private EditText nome, descricao, data;
-    private TextView latitude, longitude, clima, condicao, vento;
+    private TextView latitude, longitude, clima, condicao, vento, endereco;
     private Spinner categorias, tipo;
     private Button salvar;
     private RecyclerView recyclerViagens;
@@ -61,6 +61,7 @@ public class ViagensActivity extends AppCompatActivity {
 
         db = FirebaseFirestore.getInstance();
 
+        endereco = findViewById(R.id.txtEndereco);
         latitude = findViewById(R.id.txtLatitude);
         longitude = findViewById(R.id.txtLongitude);
 
@@ -127,7 +128,7 @@ public class ViagensActivity extends AppCompatActivity {
             );
 
             data.setText(viagem.getData());
-
+            endereco.setText(String.valueOf(viagem.getEndereco()));
             latitude.setText(String.valueOf(viagem.getLatitude()));
             longitude.setText(String.valueOf(viagem.getLongitude()));
             clima.setText(String.valueOf(viagem.getTemperatura()));
@@ -147,6 +148,7 @@ public class ViagensActivity extends AppCompatActivity {
         categorias.setSelection(0);
         tipo.setSelection(0);
 
+        endereco.setText("");
         latitude.setText("");
         longitude.setText("");
         clima.setText("");
@@ -170,21 +172,25 @@ public class ViagensActivity extends AppCompatActivity {
             return;
         }
 
-        double lat = Double.parseDouble(latitude.getText().toString());
-        double lon = Double.parseDouble(longitude.getText().toString());
+        String latTexto = latitude.getText().toString();
+        String lonTexto = longitude.getText().toString();
+        String climaTexto = clima.getText().toString();
+        String condTexto = condicao.getText().toString();
+        String ventoTexto = vento.getText().toString();
+        String endTexto = endereco.getText().toString();
 
-        double temp;
-        String cond;
-        double vent;
-        try {
-            temp = Double.parseDouble(clima.getText().toString());
-            cond = condicao.getText().toString();
-            vent = Double.parseDouble(vento.getText().toString());
-
-        } catch (Exception e) {
-            Toast.makeText(this, "Aguarde o clima, condição e vento carregar antes de salvar", Toast.LENGTH_SHORT).show();
+        if (latTexto.isEmpty() || lonTexto.isEmpty() || climaTexto.isEmpty()
+                || condTexto.isEmpty() || ventoTexto.isEmpty() || endTexto.isEmpty()) {
+            Toast.makeText(this, "Aguarde localização e clima carregarem", Toast.LENGTH_SHORT).show();
             return;
         }
+
+        double lat = Double.parseDouble(latTexto);
+        double lon = Double.parseDouble(lonTexto);
+        double temp = Double.parseDouble(climaTexto);
+        String cond = condTexto;
+        double vent = Double.parseDouble(ventoTexto);
+        String end = endTexto;
 
         if (viagemEditando == null) {
 
@@ -197,6 +203,7 @@ public class ViagensActivity extends AppCompatActivity {
                     descricaoViagem,
                     categoriaViagem,
                     dataViagem,
+                    end,
                     lat,
                     lon,
                     temp,
@@ -224,6 +231,7 @@ public class ViagensActivity extends AppCompatActivity {
             viagemEditando.setCategoria(categoriaViagem);
             viagemEditando.setTipo(tipoViagem);
             viagemEditando.setData(dataViagem);
+            viagemEditando.setEndereco(end);
             viagemEditando.setTemperatura(temp);
             viagemEditando.setCondicaoTempo(cond);
             viagemEditando.setVento(vent);
@@ -270,6 +278,7 @@ public class ViagensActivity extends AppCompatActivity {
                         latitude.setText(String.valueOf(lat));
                         longitude.setText(String.valueOf(lon));
                         buscarClima(lat, lon);
+                        buscarEndereco(lat, lon);
 
 
                         Toast.makeText(this, "Localização obtida!", Toast.LENGTH_SHORT).show();
@@ -287,6 +296,7 @@ public class ViagensActivity extends AppCompatActivity {
                                 latitude.setText(String.valueOf(lat));
                                 longitude.setText(String.valueOf(lon));
                                 buscarClima(lat, lon);
+                                buscarEndereco(lat, lon);
 
                                 Toast.makeText(this, "Localização atual obtida!", Toast.LENGTH_SHORT).show();
 
@@ -374,6 +384,30 @@ public class ViagensActivity extends AppCompatActivity {
                 );
 
         queue.add(request);
+    }
+
+    private void buscarEndereco(double lat, double lon) {
+        try {
+            android.location.Geocoder geocoder =
+                    new android.location.Geocoder(this);
+
+            List<android.location.Address> enderecos =
+                    geocoder.getFromLocation(lat, lon, 1);
+
+            if (enderecos != null && !enderecos.isEmpty()) {
+                android.location.Address address = enderecos.get(0);
+
+                String cidade = address.getSubAdminArea();
+                String estado = address.getAdminArea();
+
+                endereco.setText(cidade + " - " + estado);
+            } else {
+                endereco.setText("Endereço não encontrado");
+            }
+
+        } catch (Exception e) {
+            endereco.setText("Erro ao obter endereço");
+        }
     }
 
     @Override

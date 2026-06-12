@@ -9,6 +9,7 @@ public class Viagem {
     private String descricao;
     private String categoria;
     private String data;
+    private String endereco;
     private double latitude;
     private double longitude;
     private double temperatura;
@@ -17,13 +18,14 @@ public class Viagem {
     private String tipo;
 
     public Viagem(){};
-    public Viagem(String id, String idUsuario, String nome, String descricao, String categoria, String data, double latitude, double longitude, double temperatura, String condicaoTempo, double vento, String tipo) {
+    public Viagem(String id, String idUsuario, String nome, String descricao, String categoria, String data, String endereco, double latitude, double longitude, double temperatura, String condicaoTempo, double vento, String tipo) {
         this.id = id;
         this.idUsuario = idUsuario;
         this.nome = nome;
         this.descricao = descricao;
         this.categoria = categoria;
         this.data = data;
+        this.endereco = endereco;
         this.latitude = latitude;
         this.longitude = longitude;
         this.temperatura = temperatura;
@@ -126,5 +128,13 @@ public class Viagem {
 
     public void setTipo(String tipo) {
         this.tipo = tipo;
+    }
+
+    public String getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(String endereco) {
+        this.endereco = endereco;
     }
 }
