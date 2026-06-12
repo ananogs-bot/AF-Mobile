@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">AF_AnaAraujo_GiuliaRokicki</string>
+
+    <string-array name="opcoes_spCategoria">
+        <item>Estudo</item>
+        <item>Lazer</item>
+        <item>Trabalho</item>
+        <item>Alimentação</item>
+        <item>Turismo</item>
+        <item>Outro</item>
+    </string-array>
+
+    <string-array name="opcoes_spTipo">
+        <item>Normal</item>
+        <item>Favorita</item>
+        <item>Memorável</item>
+    </string-array>
+</resources>
